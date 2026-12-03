@@ -48,6 +48,7 @@
   import { BackdropStore2 } from './components/backdrop/BackdropStore2'
 
   import { bootCoreComponents, bootNomie } from './BootStore'
+  import { startV7Splash } from './domains/v7-splash/v7-splash'
 
   import { TrackableStore } from './domains/trackable/TrackableStore'
   import { GoalStore, loadGoalsForToday } from './domains/goals/GoalStore'
@@ -215,6 +216,9 @@
 
   onMount(async () => {
     await boot()
+
+    // DailyNomie 7 splash: opens once it is due, after the app has booted
+    startV7Splash()
 
     // Initialize the Plugins - must await to load from storage before adding buildin plugins
     await PluginStore.init({})
